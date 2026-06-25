@@ -1,0 +1,2179 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台南海事 AI 航海法規智慧系統 | 歡迎首頁</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Outfit & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <style>
+    /* Custom CSS Overrides and Variables */
+    body {
+      font-family: 'Outfit', 'Noto Sans TC', sans-serif;
+      overflow-x: hidden;
+    }
+    
+    .bg-ocean-dark {
+      background-color: #0b1e36; /* Deep navy blue matching Tainan Marine */
+    }
+    .border-gold {
+      border-color: #d4af37; /* Gold accent color */
+    }
+    .text-gold {
+      color: #d4af37;
+    }
+    .bg-gold {
+      background-color: #d4af37;
+    }
+    .bg-gold-light {
+      background-color: #f3e5ab;
+    }
+    .border-gold-light {
+      border-color: #f3e5ab;
+    }
+    
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1e36;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a8a;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d4af37;
+    }
+
+    /* Rumble/Shake Animation for Card */
+    .rumble-effect {
+      animation: cardRumble 0.5s cubic-bezier(.36,.07,.19,.97) both;
+    }
+    @keyframes cardRumble {
+      10%, 90% { transform: translate3d(-1px, 0, 0); }
+      20%, 80% { transform: translate3d(2px, -1.5px, 0); }
+      30%, 50%, 70% { transform: translate3d(-3px, 1.5px, 0); }
+      40%, 60% { transform: translate3d(3px, 0, 0); }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-[#0b1e36] via-[#1e3a8a] to-[#cbd5e1] min-h-screen text-slate-800 flex flex-col">
+
+  <!-- 1. Navigation Bar -->
+  <nav class="bg-ocean-dark border-b-2 border-gold text-white sticky top-0 z-40 shadow-xl transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo & Title -->
+        <div class="flex items-center gap-3">
+          <div class="logo-container group cursor-pointer">
+            <!-- Rudder SVG Logo -->
+            <svg class="w-9 h-9 text-gold group-hover:rotate-45 group-active:rotate-90 transition-transform duration-500 ease-out" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="5" />
+              <circle cx="50" cy="50" r="7" fill="currentColor" />
+              <!-- Spokes -->
+              <line x1="50" y1="8" x2="50" y2="92" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+              <line x1="8" y1="50" x2="92" y2="50" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+              <line x1="20.3" y1="20.3" x2="79.7" y2="79.7" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+              <line x1="20.3" y1="79.7" x2="79.7" y2="20.3" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+              <!-- Outer handles -->
+              <circle cx="50" cy="4" r="3.5" fill="currentColor" />
+              <circle cx="50" cy="96" r="3.5" fill="currentColor" />
+              <circle cx="4" cy="50" r="3.5" fill="currentColor" />
+              <circle cx="96" cy="50" r="3.5" fill="currentColor" />
+              <circle cx="16.5" cy="16.5" r="3.5" fill="currentColor" />
+              <circle cx="83.5" cy="83.5" r="3.5" fill="currentColor" />
+              <circle cx="16.5" cy="83.5" r="3.5" fill="currentColor" />
+              <circle cx="83.5" cy="16.5" r="3.5" fill="currentColor" />
+            </svg>
+          </div>
+          <span class="text-base sm:text-lg font-black tracking-wider bg-gradient-to-r from-white via-slate-100 to-indigo-300 bg-clip-text text-transparent">
+            台南海事 AI 航海法規智慧系統
+          </span>
+        </div>
+        
+        <!-- Instructor Badge -->
+        <div class="flex items-center">
+          <div class="bg-gradient-to-r from-gold to-yellow-500 text-slate-900 font-extrabold px-3 py-1.5 rounded-full shadow-lg border border-gold-light flex items-center gap-1.5 text-xs hover:scale-105 transition duration-200 transform">
+            <span class="animate-bounce">👨‍🏫</span>
+            <span>指導老師:陳文舟 老師</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. Main Content Grid -->
+  <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:grid md:grid-cols-4 gap-8">
+    
+    <!-- Left Column: API Configuration Card & Status Indicator -->
+    <aside class="md:col-span-1 flex flex-col gap-6">
+      <div id="api-card" class="bg-white/95 backdrop-blur-md border border-slate-200 rounded-3xl p-6 shadow-xl flex flex-col gap-5 transition-all duration-300 hover:shadow-2xl">
+        
+        <!-- Header -->
+        <div class="border-b border-slate-100 pb-3">
+          <h2 class="text-sm font-extrabold text-slate-800 flex items-center gap-2">
+            <span class="text-blue-600 font-black">1.</span> 配置您的雙 AI 大腦
+          </h2>
+          <p class="text-[11px] text-slate-500 mt-1">啟用金鑰以解鎖航海法規智慧分析功能</p>
+        </div>
+
+        <!-- Input Fields -->
+        <div class="flex flex-col gap-4">
+          <!-- Groq API Key -->
+          <div class="flex flex-col gap-1.5">
+            <label for="groq-key" class="text-xs font-bold text-slate-700 flex items-center justify-between">
+              <span>Groq API Key (主要大腦)</span>
+              <span class="text-[10px] text-slate-400 font-normal">任填一組即可</span>
+            </label>
+            <div class="relative">
+              <input type="password" id="groq-key" placeholder="gsk_xxxxxxxx" 
+                     class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-4 pr-10 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+              <button type="button" onclick="togglePasswordVisibility('groq-key')" class="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Gemini API Key -->
+          <div class="flex flex-col gap-1.5">
+            <label for="gemini-key" class="text-xs font-bold text-slate-700 flex items-center justify-between">
+              <span>Gemini API Key (備用大腦)</span>
+              <span class="text-[10px] text-slate-400 font-normal">任填一組即可</span>
+            </label>
+            <div class="relative">
+              <input type="password" id="gemini-key" placeholder="AIzaSyxxxxxxxx" 
+                     class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-4 pr-10 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+              <button type="button" onclick="togglePasswordVisibility('gemini-key')" class="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Confirm Button -->
+        <button id="save-keys-btn" onclick="handleSaveKeys()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-2.5 px-4 rounded-xl shadow-md transition duration-150 transform hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] text-xs">
+          確認啟用金鑰
+        </button>
+
+        <!-- Status Light Indicators -->
+        <div class="border-t border-slate-100 pt-4 flex flex-col gap-2">
+          <span class="text-[10px] font-black text-slate-400 uppercase tracking-wider">大腦核心狀態</span>
+          
+          <!-- State: Pending (Red Alert) -->
+          <div id="status-pending" class="flex items-center gap-3 bg-rose-50 border border-rose-100 rounded-2xl p-3">
+            <span class="relative flex h-3 w-3">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-rose-500"></span>
+            </span>
+            <div class="flex flex-col">
+              <span class="text-xs font-black text-rose-800">大腦核心未就緒</span>
+              <span class="text-[9px] text-rose-500">請至少填寫並啟用一組 API 金鑰以解鎖 AI 分析</span>
+            </div>
+          </div>
+
+          <!-- State: Ready (Green Success) -->
+          <div id="status-ready" class="hidden flex items-center gap-3 bg-emerald-50 border border-emerald-100 rounded-2xl p-3">
+            <span class="relative flex h-3 w-3">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+            </span>
+            <div class="flex flex-col">
+              <span class="text-xs font-black text-emerald-800">智慧核心就緒</span>
+              <span class="text-[9px] text-emerald-500">智慧大腦已就緒並進入守護狀態</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Card 2: 航海法規知識庫 -->
+      <div class="bg-white/95 backdrop-blur-md border border-slate-200 rounded-3xl p-6 shadow-xl flex flex-col gap-4 transition-all duration-300 hover:shadow-2xl">
+        <div class="border-b border-slate-100 pb-3">
+          <h2 class="text-sm font-extrabold text-slate-800 flex items-center gap-2">
+            <span>⚓</span> 2. 航海法規知識庫
+          </h2>
+          <p class="text-[10px] text-slate-500 mt-1">本機 law.txt 自動載入，亦可手動編輯或套用範本</p>
+        </div>
+        <textarea id="law-content" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 h-64 resize-y leading-relaxed text-slate-700" placeholder="法規載入中..."></textarea>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="preset-collision-btn" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold py-2 px-3 rounded-lg border border-slate-200 text-[10px] transition duration-150 transform hover:-translate-y-0.5 active:translate-y-0">
+            ⚓ 避碰規則範本
+          </button>
+          <button id="preset-safety-btn" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold py-2 px-3 rounded-lg border border-slate-200 text-[10px] transition duration-150 transform hover:-translate-y-0.5 active:translate-y-0">
+            📜 執業安全範本
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="md:col-span-3 flex flex-col gap-8">
+      
+      <!-- Navigation Tabs -->
+      <div class="flex gap-4 border-b border-indigo-200 pb-2">
+        <button id="tab-welcome" class="text-xs sm:text-sm font-extrabold border-b-2 border-blue-600 pb-1.5 px-3 text-blue-600 hover:text-slate-800 transition">
+          🏠 歡迎首頁
+        </button>
+        <button id="tab-qa" class="text-xs sm:text-sm font-extrabold border-b-2 border-transparent pb-1.5 px-3 text-slate-500 hover:text-slate-800 transition">
+          💬 智慧法規問答
+        </button>
+        <button id="tab-quiz" class="text-xs sm:text-sm font-extrabold border-b-2 border-transparent pb-1.5 px-3 text-slate-500 hover:text-slate-800 transition">
+          📝 隨堂測驗挑戰
+        </button>
+        <button id="tab-ledger" class="text-xs sm:text-sm font-extrabold border-b-2 border-transparent pb-1.5 px-3 text-slate-500 hover:text-slate-800 transition">
+          💰 智慧收支簿
+        </button>
+        <button id="tab-admin" class="text-xs sm:text-sm font-extrabold border-b-2 border-transparent pb-1.5 px-3 text-slate-500 hover:text-slate-800 transition">
+          📊 班級行政助手
+        </button>
+      </div>
+
+      <!-- Welcome Panel -->
+      <div id="welcome-panel" class="flex flex-col gap-8">
+        <!-- Welcome Board -->
+        <div class="bg-white/80 backdrop-blur-md border border-white/40 rounded-3xl p-8 shadow-xl flex flex-col justify-between relative overflow-hidden group min-h-[300px]">
+          <!-- Decorative wave pattern -->
+          <div class="absolute -bottom-6 -right-6 text-slate-100 opacity-20 pointer-events-none transition-transform duration-500 group-hover:scale-105">
+            <svg class="w-72 h-72" fill="currentColor" viewBox="0 0 100 100">
+              <path d="M 0,50 Q 25,30 50,50 T 100,50 L 100,100 L 0,100 Z" />
+            </svg>
+          </div>
+          
+          <div class="z-10 flex flex-col gap-4">
+            <div class="inline-flex bg-blue-100 text-blue-800 text-[10px] font-extrabold px-3 py-1 rounded-md uppercase tracking-wider self-start shadow-sm">
+              Welcome to Tainan Marine AI Law System
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black text-slate-800 leading-tight">
+              航向智慧與避碰法規的汪洋，<br class="hidden sm:inline">解鎖海事法規的全新視野！
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed mt-1">
+              本系統由台南海事指導老師『陳文舟 老師』指導開發。配置雙 AI 大腦（Groq + Gemini）後，即可享有快速無比的國際避碰規則（COLREGs）智慧解析、航海條例白話條文檢索，以及適性化航行員法規模擬考評。
+            </p>
+          </div>
+
+          <!-- Quick Info Blocks -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 z-10">
+            <div class="bg-blue-50/50 border border-blue-100/60 rounded-2xl p-4 flex flex-col gap-1">
+              <span class="text-xl">⚓</span>
+              <h4 class="text-xs font-extrabold text-slate-800">COLREGs 避碰解析</h4>
+              <p class="text-[10px] text-slate-500 leading-normal">智慧解析避碰責任，協助瞭解船舶操縱與避讓措施規定。</p>
+            </div>
+            <div class="bg-cyan-50/50 border border-cyan-100/60 rounded-2xl p-4 flex flex-col gap-1">
+              <span class="text-xl">⚖️</span>
+              <h4 class="text-xs font-extrabold text-slate-800">法規白話釋義</h4>
+              <p class="text-[10px] text-slate-500 leading-normal">將冷冰冰的《船員法》、《船舶法》法條轉化為易懂教學釋義。</p>
+            </div>
+            <div class="bg-amber-50/50 border border-amber-100/60 rounded-2xl p-4 flex flex-col gap-1">
+              <span class="text-xl">📝</span>
+              <h4 class="text-xs font-extrabold text-slate-800">適性化模擬考評</h4>
+              <p class="text-[10px] text-slate-500 leading-normal">隨機抽取情境題與趣味選擇題，讓法規複習充满互動樂趣。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature Modules Preview Grid -->
+        <div class="flex flex-col gap-4">
+          <h3 class="text-base font-black text-white flex items-center gap-2 drop-shadow-md">
+            <span>🚢</span> 系統功能模組
+          </h3>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div class="bg-white/95 rounded-2xl p-5 border border-slate-200 shadow-lg hover:-translate-y-1 transition duration-200 cursor-pointer flex flex-col gap-3 group">
+              <div class="w-10 h-10 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center font-bold text-lg group-hover:scale-110 transition duration-200">
+                📚
+              </div>
+              <h4 class="text-xs font-extrabold text-slate-800">航海法規智慧檢索與釋義</h4>
+              <p class="text-[10px] text-slate-500 leading-relaxed">一鍵進行海事法律條文（船員法、船舶法）的白話引導與解析說明。</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white/95 rounded-2xl p-5 border border-slate-200 shadow-lg hover:-translate-y-1 transition duration-200 cursor-pointer flex flex-col gap-3 group">
+              <div class="w-10 h-10 bg-cyan-100 text-cyan-600 rounded-xl flex items-center justify-center font-bold text-lg group-hover:scale-110 transition duration-200">
+                ⚖️
+              </div>
+              <h4 class="text-xs font-extrabold text-slate-800">避碰規則海事模擬診斷</h4>
+              <p class="text-[10px] text-slate-500 leading-relaxed">根據船舶遭遇情境，智慧剖析責任歸屬並提供防撞法規對策。</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white/95 rounded-2xl p-5 border border-slate-200 shadow-lg hover:-translate-y-1 transition duration-200 cursor-pointer flex flex-col gap-3 group">
+              <div class="w-10 h-10 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center font-bold text-lg group-hover:scale-110 transition duration-200">
+                🎮
+              </div>
+              <h4 class="text-xs font-extrabold text-slate-800">航行員法規模擬出題考評</h4>
+              <p class="text-[10px] text-slate-500 leading-relaxed">快速生成情境素養題及趣味選擇題，在挑戰中精熟國家執照考試。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q&A Panel (hidden by default) -->
+      <div id="qa-panel" class="hidden flex flex-col gap-6">
+        <!-- Settings Bar -->
+        <div class="flex flex-col sm:flex-row gap-4 bg-white/95 border border-slate-200 rounded-3xl p-5 shadow-xl justify-between w-full">
+          <div class="flex items-center gap-2">
+            <span class="text-base">🧠</span>
+            <span class="text-xs font-bold text-slate-700">大腦設定：</span>
+            <select id="qa-brain" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none transition">
+              <option value="groq" selected>Groq Llama 3</option>
+              <option value="gemini">Gemini 2.5 Flash</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-base">🗣️</span>
+            <span class="text-xs font-bold text-slate-700">回話語氣：</span>
+            <select id="qa-tone" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none transition">
+              <option value="captain" selected>親切且擅長白話比喻的資深老船長</option>
+              <option value="professor">嚴謹專業的海事法學教授</option>
+              <option value="coach">溫和有耐心的海事模擬當值教練</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Chat History Box -->
+        <div class="bg-white/95 border border-slate-200 rounded-3xl p-6 shadow-xl flex flex-col gap-4 min-h-[450px]">
+          <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
+            <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
+              <span>💬</span> 智慧法規問答
+            </h3>
+            <button id="clear-chat-btn" class="text-[10px] text-slate-400 hover:text-rose-500 transition font-bold">
+              🧹 清空對話
+            </button>
+          </div>
+
+          <!-- Message Bubble Area -->
+          <div id="chat-messages" class="flex-grow h-[350px] overflow-y-auto p-4 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col gap-3">
+            <!-- Welcome message -->
+            <div class="chat-msg ai flex gap-3 max-w-[85%] self-start">
+              <div class="w-8 h-8 rounded-full bg-indigo-500 text-white flex-shrink-0 flex items-center justify-center font-bold text-xs shadow-md">
+                ⚓
+              </div>
+              <div class="bg-white border border-slate-100 rounded-2xl px-4 py-2.5 text-xs text-slate-700 shadow-sm leading-relaxed">
+                船友們好！我是您的 AI 航海法規助手。我現在已經把左側的法規知識庫載入大腦了，您可以問我任何法規細節，我會依照指定的語氣為您解答！
+              </div>
+            </div>
+          </div>
+
+          <!-- Input Bar -->
+          <div class="flex gap-3">
+            <input type="text" id="chat-input" placeholder="例如：請說明當值航行員的年齡與實習資歷限制？" 
+                   class="flex-grow bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+            <button id="send-msg-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-extrabold px-6 py-3 rounded-xl shadow-md transition duration-150 transform hover:-translate-y-0.5 active:translate-y-0 text-xs flex items-center gap-1.5">
+              <span>發送</span>
+              <span>🚀</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ledger Panel (hidden by default) -->
+      <div id="ledger-panel" class="hidden flex flex-col gap-6">
+        <!-- Input & Action Card -->
+        <div class="bg-white/95 backdrop-blur-md border border-slate-200 rounded-3xl p-6 shadow-xl flex flex-col gap-5 transition-all duration-300 hover:shadow-2xl">
+          <div class="border-b border-slate-100 pb-3">
+            <h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-2">
+              <span>💰</span> 智慧收支日記
+            </h3>
+            <p class="text-[11px] text-slate-500 mt-1">使用口語對話式記帳，由 AI 自動辨識項目、金額及收支類別</p>
+          </div>
+          
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="ledger-input" class="text-xs font-bold text-slate-700">記帳語音口語輸入</label>
+              <textarea id="ledger-input" rows="3" placeholder="請用平常說話的方式記帳，例如：今天收班費 3000 元 或 買粉筆花了 120 元" 
+                        class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3.5 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none leading-relaxed text-slate-700 transition"></textarea>
+            </div>
+            
+            <div class="flex justify-between items-center pt-2">
+              <button id="clear-ledger-btn" class="text-xs text-slate-400 hover:text-rose-600 underline font-bold cursor-pointer transition bg-transparent border-0 p-0">
+                🧹 清除所有記帳紀錄
+              </button>
+              
+              <button id="ai-ledger-btn" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold px-6 py-2.5 rounded-xl shadow-md transition duration-150 transform hover:-translate-y-0.5 active:translate-y-0 text-xs flex items-center gap-2">
+                <span>AI 記帳</span>
+                <span>🤖</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ledger Table Card -->
+        <div class="bg-white/95 backdrop-blur-md border border-slate-200 rounded-3xl p-6 shadow-xl flex flex-col gap-4 transition-all duration-300 hover:shadow-2xl">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-slate-100 pb-3 gap-2">
+            <h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-2">
+              <span>📊</span> 記帳明細表格
+            </h3>
+            <div class="flex flex-wrap gap-3 text-[11px] font-black">
+              <span class="bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg border border-emerald-100">總收入: <span id="ledger-total-income">+$0</span></span>
+              <span class="bg-rose-50 text-rose-700 px-2.5 py-1 rounded-lg border border-rose-100">總支出: <span id="ledger-total-expense">-$0</span></span>
+              <span class="bg-slate-100 text-slate-800 px-2.5 py-1 rounded-lg border border-slate-200">餘額: <span id="ledger-current-balance">$0</span></span>
+            </div>
+          </div>
+
+          <!-- Table Container -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-inner bg-slate-50/50">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-100/80 text-slate-600 border-b border-slate-200 font-extrabold">
+                  <th class="p-3.5">時間</th>
+                  <th class="p-3.5">項目</th>
+                  <th class="p-3.5">收支分類</th>
+                  <th class="p-3.5">金額</th>
+                  <th class="p-3.5">餘額</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-table-body" class="divide-y divide-slate-100 bg-white text-slate-700">
+                <tr>
+                  <td colspan="5" class="p-8 text-center text-slate-400 italic">目前尚無任何記帳紀錄。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Panel (hidden by default) -->
+      <div id="quiz-panel" class="hidden flex flex-col gap-6">
+        <!-- Action Card -->
+        <div class="bg-white/95 backdrop-blur-md border border-slate-200 rounded-3xl p-6 shadow-xl flex flex-col gap-5 transition-all duration-300 hover:shadow-2xl">
+          <div class="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-2">
+                <span>📝</span> 隨堂測驗挑戰
+              </h3>
+              <p class="text-[11px] text-slate-500 mt-1">依據左側目前載入的法規內容，由 AI 自動命題進行評量測驗</p>
+            </div>
+            
+            <button id="btn-generate-quiz" class="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-extrabold px-6 py-2.5 rounded-xl shadow-lg transition duration-150 transform hover:-translate-y-0.5 active:translate-y-0 text-xs flex items-center justify-center gap-1.5 self-start sm:self-center">
+              <span>⚡ 一鍵生成 3 題隨堂測驗</span>
+            </button>
+          </div>
+
+          <!-- Quiz Render Area -->
+          <div id="quiz-render-container" class="min-h-[220px] flex flex-col items-center justify-center border border-dashed border-slate-200 rounded-2xl p-6 bg-slate-50/50">
+            <span class="text-3xl mb-2">⚓</span>
+            <p class="text-xs text-slate-400 italic">點擊上方按鈕開始隨堂測驗挑戰</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Panel (hidden by default) -->
+      <div id="admin-panel" class="hidden flex flex-col gap-6">
+        <!-- Grid: Table & Chart -->
+        <div class="flex flex-col lg:flex-row gap-6">
+          <!-- Left: Table Card -->
+          <div class="flex-grow bg-white/95 backdrop-blur-md border border-slate-200 rounded-3xl p-6 shadow-xl flex flex-col gap-4 transition-all duration-300 hover:shadow-2xl">
+            <div class="border-b border-slate-100 pb-3">
+              <h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-2">
+                <span>📋</span> 學生成績與出缺席登錄表
+              </h3>
+              <p class="text-[11px] text-slate-500 mt-1">選取左側選取框以選定個別學生進行親師聯絡信生成</p>
+            </div>
+            
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-inner bg-slate-50/50">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-100/80 text-slate-600 border-b border-slate-200 font-extrabold">
+                    <th class="p-3.5 text-center w-12">選取</th>
+                    <th class="p-3.5">學生姓名</th>
+                    <th class="p-3.5">避碰規則成績</th>
+                    <th class="p-3.5">狀態</th>
+                    <th class="p-3.5">日常出缺席與學習表現</th>
+                  </tr>
+                </thead>
+                <tbody id="student-table-body" class="divide-y divide-slate-100 bg-white text-slate-700 font-semibold">
+                  <!-- Row 1 -->
+                  <tr class="hover:bg-slate-50/80 transition-colors">
+                    <td class="p-3.5 text-center">
+                      <input type="radio" name="student-radio" value="0" checked class="w-4 h-4 text-blue-600 focus:ring-blue-500 border-slate-300">
+                    </td>
+                    <td class="p-3.5 font-bold text-slate-900">林小航</td>
+                    <td class="p-3.5 text-slate-700">90分</td>
+                    <td class="p-3.5">
+                      <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-50 text-emerald-700 border border-emerald-200">及格</span>
+                    </td>
+                    <td class="p-3.5 text-slate-500 font-medium">出勤正常，上課認真</td>
+                  </tr>
+                  <!-- Row 2 -->
+                  <tr class="hover:bg-slate-50/80 transition-colors">
+                    <td class="p-3.5 text-center">
+                      <input type="radio" name="student-radio" value="1" class="w-4 h-4 text-blue-600 focus:ring-blue-500 border-slate-300">
+                    </td>
+                    <td class="p-3.5 font-bold text-slate-900">陳輪機</td>
+                    <td class="p-3.5 text-slate-700">58分</td>
+                    <td class="p-3.5">
+                      <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-50 text-rose-700 border border-rose-200">不及格</span>
+                    </td>
+                    <td class="p-3.5 text-slate-500 font-medium">遲到 2 次，需加強專注力</td>
+                  </tr>
+                  <!-- Row 3 -->
+                  <tr class="hover:bg-slate-50/80 transition-colors">
+                    <td class="p-3.5 text-center">
+                      <input type="radio" name="student-radio" value="2" class="w-4 h-4 text-blue-600 focus:ring-blue-500 border-slate-300">
+                    </td>
+                    <td class="p-3.5 font-bold text-slate-900">張避碰</td>
+                    <td class="p-3.5 text-slate-700">95分</td>
+                    <td class="p-3.5">
+                      <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-50 text-emerald-700 border border-emerald-200">及格</span>
+                    </td>
+                    <td class="p-3.5 text-slate-500 font-medium">全勤，表現卓越</td>
+                  </tr>
+                  <!-- Row 4 -->
+                  <tr class="hover:bg-slate-50/80 transition-colors">
+                    <td class="p-3.5 text-center">
+                      <input type="radio" name="student-radio" value="3" class="w-4 h-4 text-blue-600 focus:ring-blue-500 border-slate-300">
+                    </td>
+                    <td class="p-3.5 font-bold text-slate-900">黃雷達</td>
+                    <td class="p-3.5 text-slate-700">45分</td>
+                    <td class="p-3.5">
+                      <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-50 text-rose-700 border border-rose-200">不及格</span>
+                    </td>
+                    <td class="p-3.5 text-slate-500 font-medium">曠課 1 次，常規表現需輔導</td>
+                  </tr>
+                  <!-- Row 5 -->
+                  <tr class="hover:bg-slate-50/80 transition-colors">
+                    <td class="p-3.5 text-center">
+                      <input type="radio" name="student-radio" value="4" class="w-4 h-4 text-blue-600 focus:ring-blue-500 border-slate-300">
+                    </td>
+                    <td class="p-3.5 font-bold text-slate-900">李法規</td>
+                    <td class="p-3.5 text-slate-700">78分</td>
+                    <td class="p-3.5">
+                      <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-50 text-emerald-700 border border-emerald-200">及格</span>
+                    </td>
+                    <td class="p-3.5 text-slate-500 font-medium">出勤正常，參與度高</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <!-- Right: Chart Card -->
+          <div class="w-full lg:w-80 flex-shrink-0 bg-white/95 backdrop-blur-md border border-slate-200 rounded-3xl p-6 shadow-xl flex flex-col gap-4 transition-all duration-300 hover:shadow-2xl">
+            <div class="border-b border-slate-100 pb-3">
+              <h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-2">
+                <span>📊</span> 避碰成績分佈比例
+              </h3>
+              <p class="text-[11px] text-slate-500 mt-1">分析全班「及格 vs 不及格」人數</p>
+            </div>
+            <div class="relative h-48 w-full flex items-center justify-center">
+              <canvas id="class-doughnut-chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Communication Generator Card -->
+        <div class="bg-white/95 backdrop-blur-md border border-slate-200 rounded-3xl p-6 shadow-xl flex flex-col gap-5 transition-all duration-300 hover:shadow-2xl">
+          <div class="border-b border-slate-100 pb-3 flex flex-col sm:flex-row justify-between sm:items-center gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-2">
+                <span>✉️</span> AI 親師聯絡信生成器
+              </h3>
+              <p class="text-[11px] text-slate-500 mt-1">選定上方學生，由 AI 自動以導師「陳文舟」老師懇切語氣撰寫個人化關懷信件</p>
+            </div>
+            
+            <button id="btn-generate-letter" onclick="handleGenerateCommunicationLetter()" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold px-6 py-2.5 rounded-xl shadow-lg transition duration-150 transform hover:-translate-y-0.5 active:translate-y-0 text-xs flex items-center justify-center gap-1.5 self-start sm:self-center">
+              <span>✉️ 一鍵撰寫聯絡信</span>
+            </button>
+          </div>
+
+          <!-- Letter Output Area -->
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-black text-slate-400 uppercase tracking-wider">聯絡信預覽與編輯區</span>
+              <button id="btn-copy-letter" onclick="handleCopyLetter()" class="text-[10px] text-blue-600 hover:text-blue-800 transition font-bold flex items-center gap-1 bg-transparent border-0 p-0 cursor-pointer">
+                <span>📋 複製內容</span>
+              </button>
+            </div>
+            <textarea id="letter-output-textarea" class="w-full bg-slate-50 border border-slate-300 rounded-2xl p-4 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 h-64 resize-y leading-relaxed text-slate-700" placeholder="點擊上方一鍵撰寫聯絡信生成家長通知函..."></textarea>
+          </div>
+        </div>
+
+    </section>
+
+  </main>
+
+  <!-- 3. Footer -->
+  <footer class="bg-ocean-dark border-t border-slate-800 py-6 mt-auto text-center text-xs text-slate-400">
+    <p class="drop-shadow">© 2026 台南海事 AI 航海法規智慧系統 | 啟航智慧與避碰探索新紀元</p>
+  </footer>
+
+  <!-- 4. Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-3 pointer-events-none max-w-sm w-full px-4"></div>
+
+  <!-- 5. JavaScript Interactivity -->
+  <script>
+    // Debug helper to show errors on screen
+    window.onerror = function(msg, url, line, col, error) {
+      const errDiv = document.createElement('div');
+      errDiv.className = 'fixed bottom-4 left-4 z-50 bg-rose-950/90 text-rose-200 border border-rose-500 p-4 rounded-xl max-w-md text-xs font-mono shadow-2xl pointer-events-auto leading-relaxed';
+      errDiv.innerHTML = `
+        <div class="font-extrabold text-rose-400 mb-1">🚨 JS Runtime Error:</div>
+        <div>${msg}</div>
+        <div class="text-[10px] text-rose-300/80 mt-1">Line ${line}:${col} | ${url}</div>
+      `;
+      document.body.appendChild(errDiv);
+      return false;
+    };
+
+    // Debug logger for UI console
+    function logDebug(msg) {
+      console.log(msg);
+      let debugContainer = document.getElementById('debug-log-container');
+      if (!debugContainer) {
+        debugContainer = document.createElement('div');
+        debugContainer.id = 'debug-log-container';
+        debugContainer.className = 'mt-3 p-3 bg-slate-900 text-slate-300 rounded-xl text-[9px] font-mono leading-relaxed max-h-24 overflow-y-auto border border-slate-700 w-full';
+        const card = document.getElementById('api-card');
+        if (card) {
+          card.appendChild(debugContainer);
+        }
+      }
+      const logLine = document.createElement('div');
+      logLine.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+      debugContainer.appendChild(logLine);
+      debugContainer.scrollTop = debugContainer.scrollHeight;
+    }
+
+    // Constants for SessionStorage Keys
+    const GROQ_STORAGE_KEY = 'tainan_marine_groq_key';
+    const GEMINI_STORAGE_KEY = 'tainan_marine_gemini_key';
+
+    // Safe Storage Wrappers to prevent SecurityErrors in sandboxed/iframe environments
+    const _memoryStorage = {};
+    const safeStorage = {
+      getItem(key) {
+        try {
+          return sessionStorage.getItem(key);
+        } catch (e) {
+          console.warn('sessionStorage is not accessible, using memory fallback.', e);
+          return _memoryStorage[key] || null;
+        }
+      },
+      setItem(key, value) {
+        try {
+          sessionStorage.setItem(key, value);
+        } catch (e) {
+          console.warn('sessionStorage is not accessible, using memory fallback.', e);
+          _memoryStorage[key] = value;
+        }
+      },
+      removeItem(key) {
+        try {
+          sessionStorage.removeItem(key);
+        } catch (e) {
+          console.warn('sessionStorage is not accessible, using memory fallback.', e);
+          delete _memoryStorage[key];
+        }
+      }
+    };
+
+    const _localMemoryStorage = {};
+    const safeLocalStorage = {
+      getItem(key) {
+        try {
+          return localStorage.getItem(key);
+        } catch (e) {
+          console.warn('localStorage is not accessible, using memory fallback.', e);
+          return _localMemoryStorage[key] || null;
+        }
+      },
+      setItem(key, value) {
+        try {
+          localStorage.setItem(key, value);
+        } catch (e) {
+          console.warn('localStorage is not accessible, using memory fallback.', e);
+          _localMemoryStorage[key] = value;
+        }
+      },
+      removeItem(key) {
+        try {
+          localStorage.removeItem(key);
+        } catch (e) {
+          console.warn('localStorage is not accessible, using memory fallback.', e);
+          delete _localMemoryStorage[key];
+        }
+      }
+    };
+
+    // DOM Elements
+    const groqInput = document.getElementById('groq-key');
+    const geminiInput = document.getElementById('gemini-key');
+    const saveBtn = document.getElementById('save-keys-btn');
+    const apiCard = document.getElementById('api-card');
+    
+    const statusPending = document.getElementById('status-pending');
+    const statusReady = document.getElementById('status-ready');
+    const toastContainer = document.getElementById('toast-container');
+
+    // Toggle Password Visibility Helper
+    function togglePasswordVisibility(inputId) {
+      const input = document.getElementById(inputId);
+      if (input) {
+        input.type = input.type === 'password' ? 'text' : 'password';
+      }
+    }
+
+    // Custom Web Toast Notification
+    function showToast(message, type = 'success') {
+      const toast = document.createElement('div');
+      toast.className = `flex items-center gap-3 px-5 py-4 rounded-2xl shadow-2xl border backdrop-blur-md transition-all duration-300 transform translate-x-12 opacity-0 pointer-events-auto bg-white/95`;
+      
+      let borderClass = 'border-emerald-200';
+      let iconColor = 'text-emerald-500';
+      let iconSvg = `
+        <svg class="w-5 h-5 ${iconColor}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+      `;
+
+      if (type === 'error') {
+        borderClass = 'border-rose-200';
+        iconColor = 'text-rose-500';
+        iconSvg = `
+          <svg class="w-5 h-5 ${iconColor}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+          </svg>
+        `;
+      } else if (type === 'info') {
+        borderClass = 'border-blue-200';
+        iconColor = 'text-blue-500';
+        iconSvg = `
+          <svg class="w-5 h-5 ${iconColor}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        `;
+      }
+
+      toast.classList.add(borderClass);
+      
+      toast.innerHTML = `
+        <div class="flex-shrink-0">${iconSvg}</div>
+        <div class="text-[11px] font-extrabold text-slate-700">${message}</div>
+      `;
+
+      toastContainer.appendChild(toast);
+
+      // Trigger animation frame for transition
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-x-12', 'opacity-0');
+      });
+
+      // Remove toast after duration
+      setTimeout(() => {
+        toast.classList.add('translate-x-12', 'opacity-0');
+        toast.addEventListener('transitionend', () => {
+          toast.remove();
+        });
+      }, 3500);
+    }
+
+    // Update Status Indicators UI
+    function updateStatusUI() {
+      const savedGroq = safeStorage.getItem(GROQ_STORAGE_KEY) || groqInput.value.trim();
+      const savedGemini = safeStorage.getItem(GEMINI_STORAGE_KEY) || geminiInput.value.trim();
+      const hasAnyKey = !!(savedGroq || savedGemini);
+
+      logDebug(`[updateStatusUI] hasAnyKey=${hasAnyKey}, savedGroqLength=${savedGroq ? savedGroq.length : 0}, savedGeminiLength=${savedGemini ? savedGemini.length : 0}`);
+
+      if (hasAnyKey) {
+        statusPending.classList.add('hidden');
+        statusPending.classList.remove('flex');
+        
+        statusReady.classList.remove('hidden');
+        statusReady.classList.add('flex');
+        
+        const titleEl = statusReady.querySelector('.text-emerald-800');
+        const descEl = statusReady.querySelector('.text-emerald-500');
+        if (titleEl && descEl) {
+          if (savedGroq && savedGemini) {
+            titleEl.textContent = '雙腦核心已就緒';
+            descEl.textContent = '主要(Groq)與備用(Gemini)大腦皆已就緒並開啟守護';
+          } else if (savedGroq) {
+            titleEl.textContent = '主要大腦已就緒';
+            descEl.textContent = '主要大腦 (Groq) 已就緒並開啟守護';
+          } else {
+            titleEl.textContent = '備用大腦已就緒';
+            descEl.textContent = '備用大腦 (Gemini) 已就緒並開啟守護';
+          }
+        }
+      } else {
+        statusPending.classList.remove('hidden');
+        statusPending.classList.add('flex');
+        
+        statusReady.classList.add('hidden');
+        statusReady.classList.remove('flex');
+      }
+    }
+
+    function handleSaveKeys() {
+      const groqValue = groqInput.value.trim();
+      const geminiValue = geminiInput.value.trim();
+
+      logDebug(`[handleSaveKeys] Button Clicked. Inputs - GroqLength=${groqValue.length}, GeminiLength=${geminiValue.length}`);
+
+      // Trigger card rumble/shake effect on button click
+      apiCard.classList.remove('rumble-effect');
+      void apiCard.offsetWidth; // Force layout reflow
+      apiCard.classList.add('rumble-effect');
+      
+      setTimeout(() => {
+        apiCard.classList.remove('rumble-effect');
+      }, 550);
+
+      // Validate: At least one must be filled
+      if (!groqValue && !geminiValue) {
+        logDebug(`[handleSaveKeys] Validation failed: both inputs are empty.`);
+        showToast('請填寫至少一個 API 金鑰（Groq 或 Gemini）以啟用智慧大腦！', 'error');
+        safeStorage.removeItem(GROQ_STORAGE_KEY);
+        safeStorage.removeItem(GEMINI_STORAGE_KEY);
+        updateStatusUI();
+        return;
+      }
+
+      // Store in SessionStorage
+      if (groqValue) {
+        safeStorage.setItem(GROQ_STORAGE_KEY, groqValue);
+        logDebug(`[handleSaveKeys] Saved Groq Key.`);
+      } else {
+        safeStorage.removeItem(GROQ_STORAGE_KEY);
+      }
+
+      if (geminiValue) {
+        safeStorage.setItem(GEMINI_STORAGE_KEY, geminiValue);
+        logDebug(`[handleSaveKeys] Saved Gemini Key.`);
+      } else {
+        safeStorage.removeItem(GEMINI_STORAGE_KEY);
+      }
+
+      if (groqValue && geminiValue) {
+        showToast('金鑰啟用成功！主要大腦(Groq)與備用大腦(Gemini)皆已就緒。', 'success');
+      } else if (groqValue) {
+        showToast('主要大腦（Groq）金鑰啟用成功！', 'success');
+      } else {
+        showToast('備用大腦（Gemini）金鑰啟用成功！已切換至備用大腦模式。', 'success');
+      }
+
+      updateStatusUI();
+    }
+
+    // Load Saved Keys on Page Load
+    function loadSavedKeys() {
+      const savedGroq = safeStorage.getItem(GROQ_STORAGE_KEY);
+      const savedGemini = safeStorage.getItem(GEMINI_STORAGE_KEY);
+
+      logDebug(`[loadSavedKeys] Page loaded. Storage status - GroqLength=${savedGroq ? savedGroq.length : 0}, GeminiLength=${savedGemini ? savedGemini.length : 0}`);
+
+      if (savedGroq) {
+        groqInput.value = savedGroq;
+      }
+      if (savedGemini) {
+        geminiInput.value = savedGemini;
+      }
+      updateStatusUI();
+    }
+
+    // ==========================================
+    // RAG LAW CHAT INTERACTIVITY
+    // ==========================================
+
+    // Tab Navigation DOM Elements
+    const tabWelcome = document.getElementById('tab-welcome');
+    const tabQa = document.getElementById('tab-qa');
+    const tabLedger = document.getElementById('tab-ledger');
+    const tabQuiz = document.getElementById('tab-quiz');
+    const tabAdmin = document.getElementById('tab-admin');
+    const welcomePanel = document.getElementById('welcome-panel');
+    const qaPanel = document.getElementById('qa-panel');
+    const ledgerPanel = document.getElementById('ledger-panel');
+    const quizPanel = document.getElementById('quiz-panel');
+    const adminPanel = document.getElementById('admin-panel');
+
+    // Helper to reset all tabs and panels
+    function resetTabs() {
+      [tabWelcome, tabQa, tabLedger, tabQuiz, tabAdmin].forEach(tab => {
+        if (tab) {
+          tab.classList.remove('border-blue-600', 'text-blue-600');
+          tab.classList.add('border-transparent', 'text-slate-500');
+        }
+      });
+      [welcomePanel, qaPanel, ledgerPanel, quizPanel, adminPanel].forEach(panel => {
+        if (panel) {
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    if (tabWelcome) {
+      tabWelcome.onclick = () => {
+        resetTabs();
+        tabWelcome.classList.add('border-blue-600', 'text-blue-600');
+        tabWelcome.classList.remove('border-transparent', 'text-slate-500');
+        if (welcomePanel) welcomePanel.classList.remove('hidden');
+        showToast('已切換至歡迎首頁。', 'info');
+      };
+    }
+
+    if (tabQa) {
+      tabQa.onclick = () => {
+        resetTabs();
+        tabQa.classList.add('border-blue-600', 'text-blue-600');
+        tabQa.classList.remove('border-transparent', 'text-slate-500');
+        if (qaPanel) qaPanel.classList.remove('hidden');
+        showToast('已進入智慧法規問答對話框。', 'info');
+      };
+    }
+
+    if (tabQuiz) {
+      tabQuiz.onclick = () => {
+        resetTabs();
+        tabQuiz.classList.add('border-blue-600', 'text-blue-600');
+        tabQuiz.classList.remove('border-transparent', 'text-slate-500');
+        if (quizPanel) quizPanel.classList.remove('hidden');
+        showToast('已進入隨堂測驗挑戰。', 'info');
+      };
+    }
+
+    if (tabLedger) {
+      tabLedger.onclick = () => {
+        resetTabs();
+        tabLedger.classList.add('border-blue-600', 'text-blue-600');
+        tabLedger.classList.remove('border-transparent', 'text-slate-500');
+        if (ledgerPanel) ledgerPanel.classList.remove('hidden');
+        showToast('已進入智慧收支簿。', 'info');
+      };
+    }
+
+    if (tabAdmin) {
+      tabAdmin.onclick = () => {
+        resetTabs();
+        tabAdmin.classList.add('border-blue-600', 'text-blue-600');
+        tabAdmin.classList.remove('border-transparent', 'text-slate-500');
+        if (adminPanel) adminPanel.classList.remove('hidden');
+        showToast('已進入班級行政助手。', 'info');
+        initClassChart();
+      };
+    }
+
+    // Law Text Preset Templates
+    const TEMPLATES = {
+      collision: `【國際海上避碰規則 (COLREGs) 避碰要點】
+1. 互見時之船舶避讓責任：
+   - 追越船：不論任何情況，追越船均應避讓被追越船（第13條）。
+   - 對頭船（正面相遇）：兩動力船正面或接近正面相遇有碰撞危險時，各應轉向右舷，即互以左舷對左舷通過（第14條）。
+   - 交叉船：兩動力船交叉相遇有碰撞危險時，避讓船應避讓在他船右舷者，並避免橫越他船船首（第15條）。
+2. 被讓路船之行動（直航船）：當一船依規定應避讓時，他船應保持其航向及航速（第17條）。
+3. 避讓船之行動（讓路船）：應儘早採取積極行動，寬裕地避開他船，轉向應大，避免一連串小轉向（第16、8條）。`,
+      safety: `【船員適任與安全值班要點】
+1. 航行當值申請限制：
+   - 負責航行當值之甲級船員，年齡須滿 18 歲，且具備至少 6 個月的當值實習資歷。
+   - 構成航行當值一部分之乙級船員，年齡應滿 16 歲，且認可海勤資歷應滿 6 個月。
+2. 船員疲勞預防與休息時間限制：
+   - 任何 24 小時內，最少休息時間不得少於 10 小時。
+   - 休息時間至多得分割為兩段，其中一段至少需連續 6 小時，且兩次連續休息之相隔時間不得超過 14 小時。
+   - 任何 7 天內，最少休息時間不得低於 77 小時。`
+    };
+
+    function overwriteLawText(type) {
+      const textarea = document.getElementById('law-content');
+      if (textarea && TEMPLATES[type]) {
+        textarea.value = TEMPLATES[type];
+        showToast(`已成功套用${type === 'collision' ? '「避碰規則」' : '「執業安全」'}範本！`, 'info');
+      }
+    }
+
+    // Auto load law.txt on window load
+    function loadLawDatabase() {
+      fetch('law.txt')
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('CORS or File Not Found');
+          }
+          return response.text();
+        })
+        .then(text => {
+          const textarea = document.getElementById('law-content');
+          if (textarea) {
+            textarea.value = text;
+            showToast('已成功從本機載入航海法規知識庫 (law.txt)！', 'success');
+          }
+        })
+        .catch(err => {
+          console.warn('Auto fetch law.txt failed (usually due to file:// CORS policy), loading collision preset as fallback.', err);
+          showToast('無法直接載入 law.txt（本機 file 協定限制），已套用避碰範本為預設內容。', 'info');
+          overwriteLawText('collision');
+        });
+    }
+
+    // Call Groq API helper
+    async function callGroqAPI(apiKey, promptContent) {
+      const endpoint = 'https://api.groq.com/openai/v1/chat/completions';
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${apiKey}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          model: 'llama-3.3-70b-versatile',
+          messages: [
+            {
+              role: 'system',
+              content: '您是台灣海事法規與 STCW 國際公約的特級諮詢顧問。回覆請全部使用繁體中文。'
+            },
+            {
+              role: 'user',
+              content: promptContent
+            }
+          ],
+          temperature: 0.7,
+          max_tokens: 2000
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error(`Groq API error: ${response.status}`);
+      }
+
+      const data = await response.json();
+      return data.choices[0].message.content;
+    }
+
+    // Call Gemini API helper
+    async function callGeminiAPI(apiKey, promptContent) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          contents: [
+            {
+              parts: [
+                {
+                  text: promptContent
+                }
+              ]
+            }
+          ],
+          generationConfig: {
+            temperature: 0.7,
+            maxOutputTokens: 2000
+          }
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error(`Gemini API error: ${response.status}`);
+      }
+
+      const data = await response.json();
+      return data.candidates[0].content.parts[0].text;
+    }
+
+    // Append Message to Chat Area
+    function appendChatMessage(text, sender) {
+      const chatMessages = document.getElementById('chat-messages');
+      const msgDiv = document.createElement('div');
+      
+      if (sender === 'user') {
+        msgDiv.className = "chat-msg user flex gap-3 max-w-[85%] self-end flex-row-reverse";
+        msgDiv.innerHTML = `
+          <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex-shrink-0 flex items-center justify-center font-bold text-xs shadow-md">
+            👨‍✈️
+          </div>
+          <div class="bg-blue-600 text-white rounded-2xl px-4 py-2.5 text-xs shadow-md leading-relaxed whitespace-pre-wrap">
+            ${text}
+          </div>
+        `;
+      } else if (sender === 'system') {
+        msgDiv.className = "chat-msg system w-full text-center my-2";
+        msgDiv.innerHTML = `
+          <span class="inline-block bg-rose-50 border border-rose-200 text-rose-800 text-[10px] font-extrabold px-3.5 py-2 rounded-2xl shadow-sm">
+            ${text}
+          </span>
+        `;
+      } else {
+        msgDiv.className = "chat-msg ai flex gap-3 max-w-[85%] self-start";
+        msgDiv.innerHTML = `
+          <div class="w-8 h-8 rounded-full bg-indigo-500 text-white flex-shrink-0 flex items-center justify-center font-bold text-xs shadow-md">
+            ⚓
+          </div>
+          <div class="bg-white border border-slate-100 rounded-2xl px-4 py-2.5 text-xs text-slate-700 shadow-md leading-relaxed whitespace-pre-wrap">
+            ${text}
+          </div>
+        `;
+      }
+      chatMessages.appendChild(msgDiv);
+      return msgDiv;
+    }
+
+    // Append Loading Indicator
+    function appendChatLoading() {
+      const chatMessages = document.getElementById('chat-messages');
+      const msgDiv = document.createElement('div');
+      msgDiv.className = "chat-msg ai flex gap-3 max-w-[85%] self-start";
+      msgDiv.innerHTML = `
+        <div class="w-8 h-8 rounded-full bg-indigo-500 text-white flex-shrink-0 flex items-center justify-center font-bold text-xs shadow-md">
+          ⚓
+        </div>
+        <div class="bg-white border border-slate-100 rounded-2xl px-4 py-2.5 text-xs text-slate-400 shadow-md leading-relaxed flex items-center gap-2">
+          <span>大腦思索中</span>
+          <span class="flex gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce" style="animation-delay: 0s"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce" style="animation-delay: 0.15s"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce" style="animation-delay: 0.3s"></span>
+          </span>
+        </div>
+      `;
+      chatMessages.appendChild(msgDiv);
+      return msgDiv;
+    }
+
+    // Clear Chat Handler
+    function handleClearChat() {
+      const chatMessages = document.getElementById('chat-messages');
+      chatMessages.innerHTML = `
+        <div class="chat-msg ai flex gap-3 max-w-[85%] self-start">
+          <div class="w-8 h-8 rounded-full bg-indigo-500 text-white flex-shrink-0 flex items-center justify-center font-bold text-xs shadow-md">
+            ⚓
+          </div>
+          <div class="bg-white border border-slate-100 rounded-2xl px-4 py-2.5 text-xs text-slate-700 shadow-sm leading-relaxed">
+            對話紀錄已清空。我是您的 AI 航海法規助理，請隨時向我提問。
+          </div>
+        </div>
+      `;
+      showToast('對話紀錄已成功清空！', 'info');
+    }
+
+    // Send message action
+    async function handleSendMessage() {
+      const chatInput = document.getElementById('chat-input');
+      const query = chatInput.value.trim();
+      if (!query) return;
+
+      const brainSelect = document.getElementById('qa-brain');
+      const toneSelect = document.getElementById('qa-tone');
+      const lawTextarea = document.getElementById('law-content');
+      
+      const brain = brainSelect.value;
+      const tone = toneSelect.value;
+      const lawText = lawTextarea.value.trim();
+
+      // Append User message and clear input
+      appendChatMessage(query, 'user');
+      chatInput.value = "";
+
+      const chatMessages = document.getElementById('chat-messages');
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      // Check key configuration
+      const keyName = brain === 'groq' ? GROQ_STORAGE_KEY : GEMINI_STORAGE_KEY;
+      let apiKey = safeStorage.getItem(keyName);
+      if (!apiKey) {
+        // Fallback to checking the inputs directly if user typed it but forgot to save
+        const inputEl = brain === 'groq' ? groqInput : geminiInput;
+        if (inputEl && inputEl.value.trim()) {
+          apiKey = inputEl.value.trim();
+        }
+      }
+
+      // System instruction based on selected tone
+      let selectedToneDesc = "";
+      if (tone === 'captain') {
+        selectedToneDesc = "親切且擅長白話比喻的資深老船長，說話常用『船友們』、『依我老船長多年的討海經驗』、『在海上的風浪中』等航海口氣，用生動的白話比喻來解釋硬邦邦的法規。";
+      } else if (tone === 'professor') {
+        selectedToneDesc = "嚴謹專業的海事法學教授，使用精準的法律術語、邏輯清晰的條文對照，以客觀專業的學術口吻回答問題。";
+      } else {
+        selectedToneDesc = "溫和有耐心的海事當值教練，會循序漸進引導學生、指出條文的考評重點與實際操縱注意點。";
+      }
+
+      const promptText = `您是專業的航海法規與海事避碰顧問。您必須以指定的「回話語氣」回答使用者的問題，並強制結合我所提供的「參考法規知識庫」內容，在您的答案中引用具體的法條或數字。
+
+【回話語氣規定】
+${selectedToneDesc}
+
+【參考法規知識庫】
+${lawText ? lawText : "目前沒有提供參考法規。"}
+
+【使用者問題】
+${query}
+
+請在回答中適度引用知識庫的內容，並且全部使用繁體中文。`;
+
+      const loadingMsgDiv = appendChatLoading();
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      if (!apiKey) {
+        showToast('未配置 API 金鑰！系統已啟動在地化本地模擬對答。', 'error');
+        appendChatMessage(`⚠️ 系統提示：未偵測到 ${brain === 'groq' ? 'Groq Llama 3' : 'Gemini 2.5 Flash'} 的金鑰。若要使用真實模型，請在左側配置金鑰。`, 'system');
+        
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        loadingMsgDiv.remove();
+
+        const mockReply = generateMockReply(query, tone);
+        appendChatMessage(mockReply, 'ai');
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        return;
+      }
+
+      try {
+        let aiReply = "";
+        if (brain === 'groq') {
+          aiReply = await callGroqAPI(apiKey, promptText);
+        } else {
+          aiReply = await callGeminiAPI(apiKey, promptText);
+        }
+
+        loadingMsgDiv.remove();
+        appendChatMessage(aiReply, 'ai');
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        showToast('智慧核心分析完畢！', 'success');
+
+      } catch (err) {
+        console.error(err);
+        showToast('主要大腦連線失敗，改為套用模擬對答展示。', 'error');
+        
+        loadingMsgDiv.remove();
+        const mockReply = generateMockReply(query, tone);
+        appendChatMessage(mockReply, 'ai');
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+    }
+
+    // Mock Reply Engine
+    function generateMockReply(query, tone) {
+      const lowerQuery = query.toLowerCase();
+      
+      if (lowerQuery.includes('年齡') || lowerQuery.includes('資歷') || lowerQuery.includes('stcw') || lowerQuery.includes('實習') || lowerQuery.includes('當值')) {
+        if (tone === 'captain') {
+          return `哈哈，小伙子！想上船當駕駛台當值航行員啊？\n依我老船長多年的討海經驗，在海上的風浪中，你首先得年滿 **18 歲**，這可是《STCW 公約》硬碰硬的法規規定！\n而且啊，你不能光在岸上看戲，你得在合格大副或像我這樣的船長手下，老老實實地進行駕駛台當值實習 **6 個月** 以上！只要你耐得住浪，這航海之門就為你開囉！`;
+        } else if (tone === 'professor') {
+          return `關於您的提問，依據《STCW公約與船員適任發證標準》之規定要件：\n1. 依第一章規定，申請總噸位500以上船舶負責航行當值之航行員證書者，其年齡須年滿 **18 歲**。\n2. 申請人須在船長或合格甲級船員之監督下，於駕駛台履行值班職責至少 **6個月**。\n此項規範旨在建立標準化之適任門檻，確保海上當值之航行安全。`;
+        } else {
+          return `各位同學，這是有關航行當值申請資格的重點：\n- **年齡限制**：必須年滿 **18 歲**。\n- **實習資歷**：在合格甲級船員監督下實習當值至少 **6 個月**。\n這在證照考試的航海法規科目中是必考的數值，請大家在複習時著重記憶。`;
+        }
+      }
+
+      if (lowerQuery.includes('避碰') || lowerQuery.includes('追越') || lowerQuery.includes('正面') || lowerQuery.includes('相遇') || lowerQuery.includes('碰撞')) {
+        if (tone === 'captain') {
+          return `避碰？嘿！這可是我們出海人活命的看家本領啊！\n依我老船長多年的避碰經驗，如果兩艘動力船是『正面對頭相遇』，聽話，大家都往右舷轉，也就是左舷對左舷通過，像走馬路靠右走一樣，千萬別搞反了！\n如果你是從後方想要『追越』人家的船，不管在什麼情況下，你作為追越船，都有絕對的讓路責任，避讓動作要早、要大，轉向要明確，別讓前船提心吊膽！`;
+        } else if (tone === 'professor') {
+          return `依據《國際海上避碰規則》(COLREGs) 相關規範：\n1. 依第 14 條對頭遭遇規定，兩動力船正面相遇有碰撞危險時，各應轉向右舷，互以左舷對左舷通過。\n2. 依第 13 條追越規定，追越船在任何情況下均負有讓路義務，應主動避讓被追越船。\n3. 依第 16 條讓路船之行動，應儘早採取明確避讓措施，寬裕避開他船航路。`;
+        } else {
+          return `值班學員請注意：在雷達避碰實務中，\n遇到正面相遇，應儘早（建議 3 浬外）向右轉向，避讓動作應顯明以利他船辨識。\n若是追越情況，追越船必須主動避讓，直到完全超越前船。切記避免一連串的微幅小轉向。`;
+        }
+      }
+
+      if (lowerQuery.includes('疲勞') || lowerQuery.includes('休息') || lowerQuery.includes('時間') || lowerQuery.includes('工作')) {
+        if (tone === 'captain') {
+          return `哈哈，船友們，在海上漂泊，身體才是你的黃金舵盤！\n法規規定的休息防疲勞條款聽好囉：任何 24 小時內，你的最少休息時間絕對不能少於 **10 小時**！\n而且，這休息時間最多隻能拆成兩段，其中一段一定要連續 **6 小時** 以上，強迫你深度睡眠啦！在 7 天內，最少休息時間不能低於 **77 小時**。在海上累了可沒得開小差，睡飽才能守護整艘船！`;
+        } else if (tone === 'professor') {
+          return `關於船員休息時間之法規標準，依據 STCW 公約防疲勞條約與國內相關規定：\n1. 任何 24 小時之期間內，最少休息時間合計不得少於 **10 小時**。\n2. 該休息時間至多得分割為兩段，其中一段至少需連續 **6 小時**，且兩次連續休息之相隔時間不得超過 14 小時。\n3. 任何 7 天之期間內，最少休息時間累計不得低於 **77 小時**。\n此等規範為國際海事組織所規定之強制性標準。`;
+        } else {
+          return `值班船員防疲勞檢核點十分明確，請同學牢記：\n1. 24 小時內休息累計最少 **10 小時**。\n2. 休息時間可分段，但其中一段必須連續 **6 小時** 以上。\n3. 7 天內累計最少休息 **77 小時**。\n在海上航行值班前，船長或大副均會查核當值名單是否符合此休息規範。`;
+        }
+      }
+
+      // Default
+      if (tone === 'captain') {
+        return `關於你問的這個問題『${query}』，\n依我老船長多年的討海經驗，在海上的風浪中，最重要就是先去對照我們左側知識庫裡的法規！我剛才看了看你左側框裡的法規內容，確實有著相關的海事指引。出海人必須遵守它，才能平平安安航向目的地。你仔細看一眼，安全第一啊！`;
+      } else if (tone === 'professor') {
+        return `關於您提出的『${query}』問題，\n經檢索左側法規文本，建議參照相關法條之法律原意與適用要件辦理。若法規未明文規定，應參考海商法之習慣法理與相關判例意旨。`;
+      } else {
+        return `針對『${query}』的疑問，\n請同學對照左側框中的法規本文進行比對，這有助於將理論知識與實務操作做連結。如有具體法條細節問題，歡迎隨時再提問。`;
+      }
+    }
+
+
+
+
+    // ==========================================
+    // QUIZ (隨堂測驗挑戰) LOGIC
+    // ==========================================
+    let currentQuizzes = [];
+    let currentQuestionIndex = 0;
+    let quizScore = 0;
+    let answeredState = [];
+
+    function generateMockQuizzes() {
+      return [
+        {
+          question: "依《國際海上避碰規則》(COLREGs)，當兩動力船在正面相遇（對頭）時，兩船應採取何種避讓行動？",
+          options: [
+            "各自向左舷轉向，互以右舷對右舷通過",
+            "各自向右舷轉向，互以左舷對左舷通過",
+            "讓路船應減速或停船讓直航船通過",
+            "追越船應從右舷超越被追越船"
+          ],
+          correct_index: 1,
+          explanation: "依 COLREGs 第14條規定，兩動力船正面相遇有碰撞危險時，各應轉向右舷，互以左舷對左舷通過。這就是海上常規的「靠右行駛」原則。"
+        },
+        {
+          question: "依據《STCW公約》規定，負責航行當值之甲級船員，其最低申請年齡與當值實習資歷限制為何？",
+          options: [
+            "年滿 16 歲，且具備至少 3 個月實習資歷",
+            "年滿 18 歲，且具備至少 12 個月實習資歷",
+            "年滿 18 歲，且具備至少 6 個月實習資歷",
+            "年滿 20 歲，且具備至少 6 個月實習資歷"
+          ],
+          correct_index: 2,
+          explanation: "依據 STCW 公約規定，負責航行當值之甲級船員，年齡須滿 18 歲，且具備至少 6 個月的當值實習資歷。"
+        },
+        {
+          question: "任何 24 小時之期間內，船員之最少休息時間不得低於多少小時？",
+          options: [
+            "6 小時",
+            "8 小時",
+            "10 小時",
+            "12 小時"
+          ],
+          correct_index: 2,
+          explanation: "根據 STCW 公約防疲勞條款，任何 24 小時內，船員最少休息時間不得少於 10 小時，旨在預防疲勞值班，確保航行安全。"
+        }
+      ];
+    }
+
+    async function callQuizAPI(brain, apiKey, lawText) {
+      const systemPrompt = `You are a professional maritime professor. Generate EXACTLY 3 multiple-choice questions based on the provided law content.
+The questions must be single-choice, with exactly 4 options.
+You must output ONLY a valid JSON object containing an array of questions under the key "quizzes".
+The structure must be exactly:
+{
+  "quizzes": [
+    {
+      "question": "問題文字...",
+      "options": ["選項A", "選項B", "選項C", "選項D"],
+      "correct_index": 0,
+      "explanation": "詳細的白話解析..."
+    }
+  ]
+}
+DO NOT output any explanations, markdown code blocks, or extra text. Output only the JSON.`;
+
+      let resultText = "";
+      if (brain === 'groq') {
+        const endpoint = 'https://api.groq.com/openai/v1/chat/completions';
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${apiKey}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            model: 'llama-3.3-70b-versatile',
+            response_format: { type: "json_object" },
+            messages: [
+              {
+                role: 'system',
+                content: systemPrompt
+              },
+              {
+                role: 'user',
+                content: `法規內容：\n${lawText}`
+              }
+            ],
+            temperature: 0.5,
+            max_tokens: 1500
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error(`Groq Quiz API error: ${response.status}`);
+        }
+
+        const data = await response.json();
+        resultText = data.choices[0].message.content;
+      } else {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            contents: [
+              {
+                parts: [
+                  {
+                    text: systemPrompt + `\n\n法規內容：\n${lawText}`
+                  }
+                ]
+              }
+            ],
+            generationConfig: {
+              temperature: 0.5,
+              maxOutputTokens: 2000,
+              responseMimeType: "application/json"
+            }
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error(`Gemini Quiz API error: ${response.status}`);
+        }
+
+        const data = await response.json();
+        resultText = data.candidates[0].content.parts[0].text;
+      }
+
+      return resultText;
+    }
+
+    async function handleGenerateQuiz() {
+      const btn = document.getElementById('btn-generate-quiz');
+      const container = document.getElementById('quiz-render-container');
+      const lawTextarea = document.getElementById('law-content');
+      const brainSelect = document.getElementById('qa-brain');
+      
+      if (!btn || !container || !lawTextarea || !brainSelect) return;
+      
+      const lawText = lawTextarea.value.trim();
+      const brain = brainSelect.value;
+      
+      const keyName = brain === 'groq' ? GROQ_STORAGE_KEY : GEMINI_STORAGE_KEY;
+      let apiKey = safeStorage.getItem(keyName);
+      if (!apiKey) {
+        const inputEl = brain === 'groq' ? groqInput : geminiInput;
+        if (inputEl && inputEl.value.trim()) {
+          apiKey = inputEl.value.trim();
+        }
+      }
+      
+      btn.disabled = true;
+      const originalHtml = btn.innerHTML;
+      btn.innerHTML = `<span>隨堂測驗生成中...</span> <span class="animate-spin text-xs">🌀</span>`;
+      btn.classList.add('opacity-75', 'cursor-not-allowed');
+      
+      container.innerHTML = `
+        <div class="flex flex-col items-center justify-center py-10 gap-3">
+          <div class="w-10 h-10 border-4 border-orange-500 border-t-transparent rounded-full animate-spin"></div>
+          <span class="text-xs text-slate-500 font-bold animate-pulse">海事科出題教授命題中，請稍候...</span>
+        </div>
+      `;
+      
+      if (!apiKey) {
+        showToast('未配置 API 金鑰！系統已啟動在地化隨堂測驗模擬挑戰。', 'error');
+        
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        
+        currentQuizzes = generateMockQuizzes();
+        currentQuestionIndex = 0;
+        quizScore = 0;
+        answeredState = Array(currentQuizzes.length).fill(null);
+        
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+        btn.classList.remove('opacity-75', 'cursor-not-allowed');
+        
+        renderQuizQuestion();
+        return;
+      }
+      
+      try {
+        const resultText = await callQuizAPI(brain, apiKey, lawText);
+        let cleanedResult = resultText.trim();
+        
+        if (cleanedResult.startsWith('```')) {
+          const lines = cleanedResult.split('\n');
+          const jsonLines = lines.filter(line => !line.trim().startsWith('```'));
+          cleanedResult = jsonLines.join('\n').trim();
+        }
+        
+        const parsedJson = JSON.parse(cleanedResult);
+        const quizzes = parsedJson.quizzes;
+        
+        if (!quizzes || !Array.isArray(quizzes) || quizzes.length === 0) {
+          throw new Error('回傳的題目格式不正確');
+        }
+        
+        currentQuizzes = quizzes;
+        currentQuestionIndex = 0;
+        quizScore = 0;
+        answeredState = Array(currentQuizzes.length).fill(null);
+        
+        renderQuizQuestion();
+        showToast('隨堂測驗已成功生成！', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast(`測驗生成失敗，已自動切換至模擬測驗。`, 'error');
+        
+        currentQuizzes = generateMockQuizzes();
+        currentQuestionIndex = 0;
+        quizScore = 0;
+        answeredState = Array(currentQuizzes.length).fill(null);
+        renderQuizQuestion();
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+        btn.classList.remove('opacity-75', 'cursor-not-allowed');
+      }
+    }
+
+    function renderQuizQuestion() {
+      const container = document.getElementById('quiz-render-container');
+      if (!container || currentQuizzes.length === 0) return;
+      
+      const quiz = currentQuizzes[currentQuestionIndex];
+      const isAnswered = answeredState[currentQuestionIndex] !== null;
+      const selectedIndex = answeredState[currentQuestionIndex];
+      const progressPercent = Math.round(((currentQuestionIndex) / currentQuizzes.length) * 100);
+      
+      let optionsHtml = '';
+      quiz.options.forEach((opt, idx) => {
+        let btnClass = 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-300';
+        let disabledAttr = '';
+        
+        if (isAnswered) {
+          disabledAttr = 'disabled';
+          if (idx === quiz.correct_index) {
+            btnClass = 'bg-emerald-50 border-emerald-500 text-emerald-800 font-extrabold';
+          } else if (idx === selectedIndex) {
+            btnClass = 'bg-rose-50 border-rose-500 text-rose-800 font-extrabold';
+          } else {
+            btnClass = 'bg-slate-50 border-slate-200 text-slate-400 opacity-60';
+          }
+        }
+        
+        optionsHtml += `
+          <button onclick="checkAnswer(${idx}, this)" ${disabledAttr}
+                  class="w-full text-left p-3.5 border rounded-2xl text-xs transition duration-150 transform active:scale-[0.98] ${btnClass} flex items-center justify-between gap-2 shadow-sm font-semibold">
+            <span>${idx + 1}. ${opt}</span>
+            ${isAnswered && idx === quiz.correct_index ? '<span class="text-emerald-600 font-bold text-sm">✓</span>' : ''}
+            ${isAnswered && idx === selectedIndex && idx !== quiz.correct_index ? '<span class="text-rose-600 font-bold text-sm">✗</span>' : ''}
+          </button>
+        `;
+      });
+      
+      container.innerHTML = `
+        <div class="w-full flex flex-col gap-4 animate-[fadeIn_0.3s_ease-out]">
+          <div class="flex items-center justify-between text-[10px] font-black text-slate-400 uppercase tracking-wider">
+            <span>隨堂評量：第 ${currentQuestionIndex + 1} / ${currentQuizzes.length} 題</span>
+            <span>已完成 ${progressPercent}%</span>
+          </div>
+          <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+            <div class="bg-gradient-to-r from-amber-500 to-orange-500 h-1.5 rounded-full transition-all duration-300" style="width: ${progressPercent}%"></div>
+          </div>
+          
+          <h4 class="text-xs sm:text-sm font-extrabold text-slate-800 leading-relaxed bg-slate-50 p-4 rounded-2xl border border-slate-100">
+            ${quiz.question}
+          </h4>
+          
+          <div class="grid grid-cols-1 gap-2.5">
+            ${optionsHtml}
+          </div>
+          
+          <div id="quiz-explanation-area" class="${isAnswered ? 'block' : 'hidden'} flex flex-col gap-3 mt-1">
+            <div class="bg-blue-50 border border-blue-100 p-4 rounded-2xl text-xs text-slate-700 leading-relaxed shadow-inner">
+              <span class="font-extrabold text-blue-800 block mb-1">💡 題目白話解析：</span>
+              <p>${quiz.explanation}</p>
+            </div>
+            
+            <button onclick="nextQuizQuestion()" 
+                    class="w-full bg-slate-800 hover:bg-slate-900 text-white font-extrabold py-3 px-4 rounded-xl shadow-md transition duration-150 transform hover:-translate-y-0.5 active:translate-y-0 text-xs flex items-center justify-center gap-1.5">
+              <span>${currentQuestionIndex === currentQuizzes.length - 1 ? '查看總得分 📊' : '下一題 ➡️'}</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkAnswer(idx, btn) {
+      if (currentQuizzes.length === 0) return;
+      const quiz = currentQuizzes[currentQuestionIndex];
+      answeredState[currentQuestionIndex] = idx;
+      
+      const isCorrect = idx === quiz.correct_index;
+      if (isCorrect) {
+        quizScore += 1;
+        showToast('答對了！恭喜您獲得 1 分！🎉', 'success');
+        if (window.launchConfetti) {
+          window.launchConfetti(btn);
+        }
+      } else {
+        showToast('答錯了，請再接再厲！💪', 'error');
+      }
+      renderQuizQuestion();
+    }
+
+    function nextQuizQuestion() {
+      if (currentQuestionIndex === currentQuizzes.length - 1) {
+        showQuizScore();
+      } else {
+        currentQuestionIndex += 1;
+        renderQuizQuestion();
+      }
+    }
+
+    function showQuizScore() {
+      const container = document.getElementById('quiz-render-container');
+      if (!container) return;
+      
+      const totalQuestions = currentQuizzes.length;
+      const percentage = Math.round((quizScore / totalQuestions) * 100);
+      
+      let badgeColorClass = 'text-orange-500 bg-orange-50 border-orange-200';
+      let titleMsg = '續航挑戰完成！⛵';
+      let message = '請多加複習海事法規，再次加油！';
+      
+      if (percentage === 100) {
+        badgeColorClass = 'text-emerald-500 bg-emerald-50 border-emerald-200';
+        titleMsg = '🎉 滿分！頂尖領航員！';
+        message = '太棒了！您對航海法規瞭如指掌，已具備資深大副與船長實力！';
+      } else if (percentage >= 60) {
+        badgeColorClass = 'text-blue-500 bg-blue-50 border-blue-200';
+        titleMsg = '⚓ 通過挑戰！';
+        message = '表現不錯！您已具備基本當值適任資格，繼續加油！';
+      }
+      
+      container.innerHTML = `
+        <div class="w-full flex flex-col items-center justify-center p-4 gap-5 animate-[fadeIn_0.3s_ease-out] text-center">
+          <div class="w-24 h-24 rounded-full border-4 flex flex-col items-center justify-center font-black ${badgeColorClass} shadow-lg">
+            <span class="text-2xl">${quizScore}/${totalQuestions}</span>
+            <span class="text-[10px] uppercase tracking-wider">正確題數</span>
+          </div>
+          
+          <div class="flex flex-col gap-1.5">
+            <h4 class="text-sm sm:text-base font-extrabold text-slate-800">${titleMsg}</h4>
+            <p class="text-xs text-slate-500 px-6">${message}</p>
+          </div>
+          
+          <div class="w-full border-t border-slate-100 pt-4 flex gap-3">
+            <button onclick="handleGenerateQuiz()" 
+                    class="flex-1 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-extrabold py-3 px-4 rounded-xl shadow-md transition duration-150 transform hover:-translate-y-0.5 active:translate-y-0 text-xs flex items-center justify-center gap-1">
+              <span>⚡ 重新挑戰新題目</span>
+            </button>
+            
+            <button onclick="resetQuizState()" 
+                    class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold py-3 px-4 rounded-xl border border-slate-200 transition duration-150 transform hover:-translate-y-0.5 active:translate-y-0 text-xs flex items-center justify-center gap-1">
+              <span>返回首頁面</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function resetQuizState() {
+      const container = document.getElementById('quiz-render-container');
+      if (container) {
+        container.innerHTML = `
+          <span class="text-3xl mb-2">⚓</span>
+          <p class="text-xs text-slate-400 italic">點擊上方按鈕開始隨堂測驗挑戰</p>
+        `;
+      }
+      currentQuizzes = [];
+      currentQuestionIndex = 0;
+      quizScore = 0;
+      answeredState = [];
+      
+      // Return to welcome tab
+      if (tabWelcome) {
+        tabWelcome.click();
+      }
+    }
+
+    function launchConfetti(element) {
+      const rect = element.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      
+      for (let i = 0; i < 24; i++) {
+        const particle = document.createElement('div');
+        const hues = ['#10b981', '#34d399', '#059669', '#34d399'];
+        const randomColor = hues[Math.floor(Math.random() * hues.length)];
+        
+        particle.className = `fixed w-2.5 h-2.5 rounded-full pointer-events-none z-50 transition-all duration-700 ease-out`;
+        particle.style.backgroundColor = randomColor;
+        particle.style.left = `${centerX}px`;
+        particle.style.top = `${centerY}px`;
+        
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 40 + Math.random() * 80;
+        const destX = Math.cos(angle) * distance;
+        const destY = Math.sin(angle) * distance - 30;
+        
+        document.body.appendChild(particle);
+        
+        // Use double requestAnimationFrame to ensure CSS transition triggers
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            particle.style.transform = `translate(${destX}px, ${destY}px) scale(0.1)`;
+            particle.style.opacity = '0';
+          });
+        });
+        
+        setTimeout(() => {
+          particle.remove();
+        }, 800);
+      }
+    }
+
+    // ==========================================
+    // LEDGER (智慧收支簿) LOGIC
+    // ==========================================
+
+    function getCurrentDateTimeString() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+    }
+
+    function renderLedgerTable() {
+      const tbody = document.getElementById('ledger-table-body');
+      const totalIncomeEl = document.getElementById('ledger-total-income');
+      const totalExpenseEl = document.getElementById('ledger-total-expense');
+      const currentBalanceEl = document.getElementById('ledger-current-balance');
+      
+      if (!tbody || !totalIncomeEl || !totalExpenseEl || !currentBalanceEl) return;
+
+      const recordsStr = safeLocalStorage.getItem('tainan_marine_ledger_records');
+      const records = recordsStr ? JSON.parse(recordsStr) : [];
+      
+      if (records.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="p-8 text-center text-slate-400 italic">目前尚無任何記帳紀錄。</td>
+          </tr>
+        `;
+        totalIncomeEl.textContent = '+$0';
+        totalExpenseEl.textContent = '-$0';
+        currentBalanceEl.textContent = '$0';
+        currentBalanceEl.className = 'text-slate-800 font-extrabold';
+        return;
+      }
+      
+      let totalIncome = 0;
+      let totalExpense = 0;
+      let html = '';
+      
+      records.forEach(rec => {
+        let amountText = '';
+        let amountClass = '';
+        
+        if (rec.type === '收入') {
+          amountText = `+$${rec.amount}`;
+          amountClass = 'text-emerald-600 font-extrabold';
+          totalIncome += rec.amount;
+        } else {
+          amountText = `-$${rec.amount}`;
+          amountClass = 'text-rose-600 font-extrabold';
+          totalExpense += rec.amount;
+        }
+        
+        const badgeClass = rec.type === '收入' 
+          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' 
+          : 'bg-rose-50 text-rose-700 border border-rose-200';
+        
+        html += `
+          <tr class="hover:bg-slate-50/80 transition-colors">
+            <td class="p-3.5 text-slate-500 font-medium whitespace-nowrap">${rec.time}</td>
+            <td class="p-3.5 text-slate-800 font-bold">${rec.item}</td>
+            <td class="p-3.5">
+              <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${badgeClass}">
+                ${rec.type}
+              </span>
+            </td>
+            <td class="p-3.5 ${amountClass}">${amountText}</td>
+            <td class="p-3.5 text-slate-700 font-semibold">$${rec.balance}</td>
+          </tr>
+        `;
+      });
+      
+      tbody.innerHTML = html;
+      totalIncomeEl.textContent = `+$${totalIncome}`;
+      totalExpenseEl.textContent = `-$${totalExpense}`;
+      
+      const balance = totalIncome - totalExpense;
+      currentBalanceEl.textContent = `${balance >= 0 ? '' : '-'}$${Math.abs(balance)}`;
+      if (balance >= 0) {
+        currentBalanceEl.className = 'text-emerald-600 font-extrabold';
+      } else {
+        currentBalanceEl.className = 'text-rose-600 font-extrabold';
+      }
+    }
+
+    async function callGroqLedgerAPI(apiKey, userText) {
+      const endpoint = 'https://api.groq.com/openai/v1/chat/completions';
+      const systemPrompt = `You are a helper that extracts accounting entries from casual spoken language in Traditional Chinese.
+You must output ONLY a valid JSON object with EXACTLY the following structure, without any markdown formatting, explanation, or code blocks:
+{"item": "item_name", "type": "收入" or "支出", "amount": number}
+
+Examples:
+Input: "今天收班費 3000 元"
+Output: {"item": "收班費", "type": "收入", "amount": 3000}
+
+Input: "買粉筆花了 120 元"
+Output: {"item": "買粉筆", "type": "支出", "amount": 120}
+
+Input: "剛剛去吃午餐花了85"
+Output: {"item": "午餐", "type": "支出", "amount": 85}`;
+
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${apiKey}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          model: 'llama-3.3-70b-versatile',
+          response_format: { type: "json_object" },
+          messages: [
+            {
+              role: 'system',
+              content: systemPrompt
+            },
+            {
+              role: 'user',
+              content: userText
+            }
+          ],
+          temperature: 0.1,
+          max_tokens: 150
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error(`Groq Ledger API error: ${response.status}`);
+      }
+
+      const data = await response.json();
+      return data.choices[0].message.content;
+    }
+
+    async function handleAILedger() {
+      const ledgerInput = document.getElementById('ledger-input');
+      const aiLedgerBtn = document.getElementById('ai-ledger-btn');
+      
+      if (!ledgerInput || !aiLedgerBtn) return;
+      
+      const text = ledgerInput.value.trim();
+      if (!text) {
+        showToast('請輸入您的收支描述！', 'info');
+        return;
+      }
+      
+      // Get Groq API key from sessionStorage or direct input fallback
+      let apiKey = sessionStorage.getItem(GROQ_STORAGE_KEY);
+      if (!apiKey && groqInput) {
+        apiKey = groqInput.value.trim();
+      }
+      
+      if (!apiKey) {
+        showToast('未配置 Groq API 金鑰！請先在左側配置主要大腦（Groq）金鑰。', 'error');
+        return;
+      }
+      
+      // Disable UI and show loading
+      aiLedgerBtn.disabled = true;
+      const originalText = aiLedgerBtn.innerHTML;
+      aiLedgerBtn.innerHTML = `<span>AI 分析中...</span> <span class="animate-spin text-xs">🌀</span>`;
+      aiLedgerBtn.classList.add('opacity-75', 'cursor-not-allowed');
+      
+      try {
+        const resultText = await callGroqLedgerAPI(apiKey, text);
+        let cleanedResult = resultText.trim();
+        
+        // Remove markdown block wraps if model adds them
+        if (cleanedResult.startsWith('```')) {
+          const lines = cleanedResult.split('\n');
+          const jsonLines = lines.filter(line => !line.trim().startsWith('```'));
+          cleanedResult = jsonLines.join('\n').trim();
+        }
+        
+        const parsedJson = JSON.parse(cleanedResult);
+        
+        if (!parsedJson.item || !parsedJson.type || typeof parsedJson.amount !== 'number') {
+          throw new Error('解析出非預期的收支欄位格式');
+        }
+        
+        // Save to LocalStorage
+        const recordsStr = safeLocalStorage.getItem('tainan_marine_ledger_records');
+        const records = recordsStr ? JSON.parse(recordsStr) : [];
+        const lastRecord = records[records.length - 1];
+        const lastBalance = lastRecord ? lastRecord.balance : 0;
+        
+        const amount = parsedJson.amount;
+        let newBalance = lastBalance;
+        if (parsedJson.type === '收入') {
+          newBalance += amount;
+        } else {
+          newBalance -= amount;
+        }
+        
+        const newRecord = {
+          time: getCurrentDateTimeString(),
+          item: parsedJson.item,
+          type: parsedJson.type,
+          amount: amount,
+          balance: newBalance
+        };
+        
+        records.push(newRecord);
+        safeLocalStorage.setItem('tainan_marine_ledger_records', JSON.stringify(records));
+        
+        renderLedgerTable();
+        ledgerInput.value = '';
+        showToast(`記帳成功：${parsedJson.type === '收入' ? '收入' : '支出'} $${amount} (${parsedJson.item})`, 'success');
+        
+      } catch (err) {
+        console.error(err);
+        showToast(`AI 記帳分析失敗，請檢查輸入或金鑰設定。`, 'error');
+      } finally {
+        aiLedgerBtn.disabled = false;
+        aiLedgerBtn.innerHTML = originalText;
+        aiLedgerBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+      }
+    }
+
+    function handleClearLedger(e) {
+      if (e) e.preventDefault();
+      safeLocalStorage.removeItem('tainan_marine_ledger_records');
+      renderLedgerTable();
+      showToast('所有記帳紀錄已清除！', 'info');
+    }
+
+    // ==========================================
+    // CLASSROOM ADMINISTRATION (班級行政助手) LOGIC
+    // ==========================================
+    const STUDENT_DATA = [
+      { name: "林小航", score: 90, status: "及格", attendance: "出勤正常，上課認真" },
+      { name: "陳輪機", score: 58, status: "不及格", attendance: "遲到 2 次，需加強專注力" },
+      { name: "張避碰", score: 95, status: "及格", attendance: "全勤，表現卓越" },
+      { name: "黃雷達", score: 45, status: "不及格", attendance: "曠課 1 次，常規表現需輔導" },
+      { name: "李法規", score: 78, status: "及格", attendance: "出勤正常，參與度高" }
+    ];
+
+    let classChartInstance = null;
+
+    function initClassChart() {
+      const ctx = document.getElementById('class-doughnut-chart');
+      if (!ctx) return;
+
+      let passCount = 0;
+      let failCount = 0;
+      STUDENT_DATA.forEach(s => {
+        if (s.score >= 60) passCount++;
+        else failCount++;
+      });
+
+      if (classChartInstance) {
+        classChartInstance.destroy();
+      }
+
+      classChartInstance = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['及格 (>= 60分)', '不及格 (< 60分)'],
+          datasets: [{
+            data: [passCount, failCount],
+            backgroundColor: ['#10b981', '#f43f5e'],
+            borderColor: ['#ffffff', '#ffffff'],
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                boxWidth: 12,
+                font: {
+                  size: 10,
+                  family: 'Outfit, Noto Sans TC'
+                },
+                color: '#475569'
+              }
+            }
+          }
+        }
+      });
+    }
+
+    async function handleGenerateCommunicationLetter() {
+      const radios = document.getElementsByName('student-radio');
+      let selectedIdx = -1;
+      for (let i = 0; i < radios.length; i++) {
+        if (radios[i].checked) {
+          selectedIdx = parseInt(radios[i].value);
+          break;
+        }
+      }
+
+      if (selectedIdx === -1) {
+        showToast('請先選取一位學生！', 'error');
+        return;
+      }
+
+      const student = STUDENT_DATA[selectedIdx];
+      const outputTextarea = document.getElementById('letter-output-textarea');
+      const btn = document.getElementById('btn-generate-letter');
+      if (!outputTextarea || !btn) return;
+
+      // Check Groq Key
+      let apiKey = safeStorage.getItem(GROQ_STORAGE_KEY);
+      if (!apiKey && groqInput) {
+        apiKey = groqInput.value.trim();
+      }
+
+      btn.disabled = true;
+      const originalText = btn.innerHTML;
+      btn.innerHTML = `<span>AI 聯絡信撰寫中...</span> <span class="animate-spin text-xs">🌀</span>`;
+      btn.classList.add('opacity-75', 'cursor-not-allowed');
+      outputTextarea.value = "導師陳文舟正在組織語言，與大腦連線中，請稍候...";
+
+      if (!apiKey) {
+        // Fallback Mock Letter Generation
+        showToast('未配置 API 金鑰！已自動使用本地大腦生成親師聯絡信範本。', 'error');
+        await new Promise(resolve => setTimeout(resolve, 1500));
+
+        let mockLetter = "";
+        if (student.score >= 60) {
+          mockLetter = `家長您好：\n\n我是班導師陳文舟老師。特此向您捎信分享 ${student.name} 近期在校的優秀表現。在本次的海事法規「避碰規則」考核中，${student.name} 取得了 ${student.score} 分（及格）的優異成績，足見其對避碰航向與責任劃分等核心概念理解透徹。日常學習方面，該生出缺席表現良好（表現：${student.attendance}），上課專注度極高。\n\n我們期望 ${student.name} 能保持目前的卓越狀態，並在未來的海事考證中繼續發光發熱。若有任何疑問，歡迎隨時與我聯繫交流。\n\n祝您 平安順心\n\n班導師：陳文舟 老師 敬上\n日期：${new Date().toLocaleDateString()}`;
+        } else {
+          mockLetter = `家長您好：\n\n我是班導師陳文舟老師。特此向您捎信，與您溝通 ${student.name} 近期在校的學習與出勤狀況。在本次的海事法規「避碰規則」考核中，${student.name} 的成績為 ${student.score} 分（不及格），主要在船舶避讓責任與轉向判定上存在一些觀念混淆。另外日常出缺席表現為：${student.attendance}，尚有加強空間。\n\n為了補強 ${student.name} 的專業科目，我已特別叮囑他多利用我們課堂開發的「台南海事 AI 航海法規智慧系統」進行課後法規問答與測驗複習。本系統能夠針對避碰核心知識點提供即時互動與白話講解，非常適合自我檢測。期盼您與我們攜手引導，共同提升孩子的學習成效。有任何問題請隨時聯絡我。\n\n祝您 平安順心\n\n班導師：陳文舟 老師 敬上\n日期：${new Date().toLocaleDateString()}`;
+        }
+
+        outputTextarea.value = mockLetter;
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+        btn.classList.remove('opacity-75', 'cursor-not-allowed');
+        showToast('親師聯絡信生成完畢！', 'success');
+        return;
+      }
+
+      // Real Groq API Call
+      const promptText = `您是台南海事班導師『陳文舟 老師』。請以懇切、關懷且專業的口吻，為學生【${student.name}】撰寫一封大約 200 字的個人化親師聯絡信（家長通知信）。
+該生避碰規則考核成績為：${student.score}分（及格狀態為：${student.status}）。
+日常出缺席與學習表現描述為：${student.attendance}。
+
+寫信規範要求：
+1. 語氣務必懇切、溫柔、充滿對學生的關懷與導師的期待，請以第一人稱「我」或「導師陳文舟」來寫。
+2. 信中必須包含該生的具體成績數值 ${student.score} 分以及出缺席日常表現的描述。
+3. ⚠️極為重要：如果學生成績不及格（小於60分，例如本生 ${student.name}），請在信中用懇切且具建設性的方式，叮囑家長並鼓勵孩子，平時在課餘時間多利用我們台南海事建置的『AI 航海法規智慧系統』進行線上法規問答對話與隨堂測驗挑戰，以便能隨時補齊學習弱點。
+4. 全信格式應包含開頭稱呼（家長您好：）與結尾署名（班導師：陳文舟 老師 敬上），字數維持在 200 字左右，請全部使用繁體中文。`;
+
+      try {
+        const reply = await callGroqAPI(apiKey, promptText);
+        outputTextarea.value = reply;
+        showToast('主要大腦 Groq 聯絡信生成完畢！', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('主要大腦連線失敗，自動套用本地親師聯絡信範本。', 'error');
+        
+        let mockLetter = "";
+        if (student.score >= 60) {
+          mockLetter = `家長您好：\n\n我是班導師陳文舟老師。特此向您捎信分享 ${student.name} 近期在校的優秀表現。在本次的海事法規「避碰規則」考核中，${student.name} 取得了 ${student.score} 分（及格）的優異成績，足見其對避碰航向與責任劃分等核心概念理解透徹。日常學習方面，該生出缺席表現良好（表現：${student.attendance}），上課專注度極高。\n\n我們期望 ${student.name} 能保持目前的卓越狀態，並在未來的海事考證中繼續發光發熱。若有任何疑問，歡迎隨時與我聯繫交流。\n\n祝您 平安順心\n\n班導師：陳文舟 老師 敬上\n日期：${new Date().toLocaleDateString()}`;
+        } else {
+          mockLetter = `家長您好：\n\n我是班導師陳文舟老師。特此向您捎信，與您溝強 ${student.name} 近期在校的學習與出勤狀況。在本次的海事法規「避碰規則」考核中，${student.name} 的成績為 ${student.score} 分（不及格），主要在船舶避讓責任與轉向判定上存在一些觀念混淆。另外日常出缺席表現為：${student.attendance}，尚有加強空間。\n\n為了補強 ${student.name} 的專業科目，我已特別叮囑他多利用我們課堂開發的「台南海事 AI 航海法規智慧系統」進行課後法規問答與測驗複習。本系統能夠針對避碰核心知識點提供即時互動與白話講解，非常適合自我檢測。期盼您與我們攜手引導，共同提升孩子的學習成效。有任何問題請隨時聯絡我。\n\n祝您 平安順心\n\n班導師：陳文舟 老師 敬上\n日期：${new Date().toLocaleDateString()}`;
+        }
+        outputTextarea.value = mockLetter;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+        btn.classList.remove('opacity-75', 'cursor-not-allowed');
+      }
+    }
+
+    function handleCopyLetter() {
+      const textarea = document.getElementById('letter-output-textarea');
+      if (!textarea || !textarea.value.trim()) {
+        showToast('目前沒有可複製的信件內容！', 'error');
+        return;
+      }
+      
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      
+      try {
+        navigator.clipboard.writeText(textarea.value);
+        showToast('親師聯絡信已成功複製到剪貼簿！📋', 'success');
+      } catch (err) {
+        console.warn('Clipboard write failed, using fallback selection copy.', err);
+        document.execCommand('copy');
+        showToast('親師聯絡信已成功複製到剪貼簿！📋', 'success');
+      }
+    }
+
+    // Expose functions to global scope
+    window.checkAnswer = checkAnswer;
+    window.nextQuizQuestion = nextQuizQuestion;
+    window.resetQuizState = resetQuizState;
+    window.handleGenerateQuiz = handleGenerateQuiz;
+    window.launchConfetti = launchConfetti;
+    window.handleGenerateCommunicationLetter = handleGenerateCommunicationLetter;
+    window.handleCopyLetter = handleCopyLetter;
+    window.initClassChart = initClassChart;
+
+    // Bind Event Listeners
+    saveBtn.addEventListener('click', handleSaveKeys);
+    document.getElementById('preset-collision-btn').onclick = () => overwriteLawText('collision');
+    document.getElementById('preset-safety-btn').onclick = () => overwriteLawText('safety');
+    document.getElementById('clear-chat-btn').onclick = handleClearChat;
+    document.getElementById('send-msg-btn').onclick = handleSendMessage;
+    
+    // Bind enter key for chat input
+    document.getElementById('chat-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        handleSendMessage();
+      }
+    });
+
+
+
+    // Bind Quiz Event Listeners
+    const btnGenQuiz = document.getElementById('btn-generate-quiz');
+    if (btnGenQuiz) {
+      btnGenQuiz.onclick = handleGenerateQuiz;
+    }
+
+    // Ledger Event Listeners
+    const aiLedgerBtn = document.getElementById('ai-ledger-btn');
+    if (aiLedgerBtn) {
+      aiLedgerBtn.onclick = handleAILedger;
+    }
+    const clearLedgerBtn = document.getElementById('clear-ledger-btn');
+    if (clearLedgerBtn) {
+      clearLedgerBtn.onclick = handleClearLedger;
+    }
+    
+    // Bind Enter key (without shift) for ledger textarea input
+    const ledgerInputEl = document.getElementById('ledger-input');
+    if (ledgerInputEl) {
+      ledgerInputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          handleAILedger();
+        }
+      });
+    }
+
+    // Run Initialization
+    loadSavedKeys();
+    loadLawDatabase();
+    renderLedgerTable();
+  </script>
+</body>
+</html>
